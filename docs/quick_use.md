@@ -80,9 +80,14 @@ Avante diff 视图中：`co` 用我的版本 / `ct` 用 AI 版本 / `ca` 全部�
 
 | 快捷键 | 作用 |
 |---|---|
-| `<C-/>` | 悬浮终端（LazyVim 默认） |
+| `<leader>ft` | 浮动终端（项目根目录）：Snacks 浮窗，85% 宽高、圆角边框（覆盖 LazyVim 默认的底部终端） |
+| `<leader>fT` | 浮动终端（当前工作目录）：同上，cwd 跟随 `getcwd()` |
+| `<C-/>` | 显示/隐藏浮动终端（项目根目录，与 `<leader>ft` 同一实例）：焦点在终端内则隐藏，否则显示并聚焦 |
+| `<C-_>` | `<C-/>` 的同义键 |
 | `<esc>` | 终端模式退出回普通模式 |
 | `<C-h/j/k/l>` | 终端中直接切窗口 |
+
+浮动终端再次按同一键为 toggle（隐藏/显示），终端内 `q` 关闭；隐藏只关窗口不杀进程，再次显示沿用同一 shell 会话。
 
 ---
 
@@ -174,8 +179,9 @@ Avante diff 视图中：`co` 用我的版本 / `ct` 用 AI 版本 / `ca` 全部�
 ## 八、易混淆点备忘
 
 1. ~~**两套 `<leader>t`**~~：翻译已迁移到 `<leader>i` 组（i18n），`<leader>t` 专属测试，冲突已消除。
-2. **`X` 关闭 buffer**：已改为 Snacks.bufdelete，未保存的 buffer 会提示而非强制丢弃。
-3. **autoformat 默认关闭**：保存不会自动格式化，需要 `<leader>cf` 手动触发。
-4. **SSH 环境**：剪贴板走 OSC 52，`y` 直接同步到本地剪贴板；粘贴建议终端 `Ctrl+Shift+V`。
-5. **搜索统一用 snacks picker**（fzf extra 已移除），文件 `<leader><leader>`、内容 `<leader>/`。
-6. **键位冲突排查**：发现某个键行为异常时用 `:verbose map <leader>xx` 查看它被谁定义。
+2. **`<leader>t` 组是纯测试**：`ta/tt/tT/tr/...` 属于 neotest；终端键位统一放在 `<leader>f` 组（`ft`/`fT` 浮窗终端）与 `<C-/>`（显示/隐藏浮窗终端），均覆盖 LazyVim 默认的底部终端映射。
+3. **`X` 关闭 buffer**：已改为 Snacks.bufdelete，未保存的 buffer 会提示而非强制丢弃。
+4. **autoformat 默认关闭**：保存不会自动格式化，需要 `<leader>cf` 手动触发。
+5. **SSH 环境**：剪贴板走 OSC 52，`y` 直接同步到本地剪贴板；粘贴建议终端 `Ctrl+Shift+V`。
+6. **搜索统一用 snacks picker**（fzf extra 已移除），文件 `<leader><leader>`、内容 `<leader>/`。
+7. **键位冲突排查**：发现某个键行为异常时用 `:verbose map <leader>xx` 查看它被谁定义。

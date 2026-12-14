@@ -1,6 +1,6 @@
 # 配置优化计划（plan.md）
 
-> 更新于 2026-09-08，基于本轮配置梳理。已处理项均已验证（语法检查 + nvim 启动/模板加载无报错）。
+> 更新于 2026-12-14，基于本轮配置梳理。已处理项均已验证（语法检查 + nvim 启动/模板加载无报错）。
 
 ## ✅ 已处理
 
@@ -19,6 +19,7 @@
 | 11 | `vim.opt.jumpoptions = "view"` | `lua/config/options.lua` | 已配置并验证生效：`<C-o>` 跳回时恢复视口位置 |
 | 12 | CLAUDE.md 内容补全 | `CLAUDE.md` | 默认 AI 改为 avante；插件计数 63→62、extras 27→24；补 translate/yazi 插件项、overseer 任务运行一节（含"列表写法已废弃"提醒）；分支状态节更新为本轮优化摘要 |
 | 13 | `keymaps.lua` 冗余 `opts` 包装 | `lua/config/keymaps.lua` | 移除 `opts` 共享表与 `vim.tbl_extend` 包装，改为每键 `{ silent = true, desc = ... }` 直写（附 desc）；顺带清理未使用的 snacks 局部变量；which-key 图标改用转义序列防止字符丢失 |
+| 14 | 浮动终端快捷键 | `lua/config/keymaps.lua` | `<leader>ft`（项目根目录）/ `<leader>fT`（当前工作目录）：`Snacks.terminal` + `win = { style = "float", width/height = 0.85, border = "rounded" }`；`<C-/>`/`<C-_>` 改为 `Snacks.terminal.focus`，实现"焦点在终端内则隐藏、否则显示并聚焦"，且与 `<leader>ft` 同一实例（cmd+cwd 相同）。覆盖 LazyVim 默认的底部终端映射（同键位）。附：终端 buffer 中 `LazyVim.root()` 会退化为 cwd，故用 `terminal_root()` 缓存最近一次根目录，避免每次按键新建终端实例；`<leader>t` 组仍归 neotest 使用 |
 
 ## ⏳ 待处理
 

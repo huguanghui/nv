@@ -14,6 +14,50 @@ map("n", ";p", '"0p', { silent = true, desc = "Paste from yank register" })
 map("n", ";c", '"_c', { silent = true, desc = "Change to blackhole register" })
 map("n", ";d", '"_d', { silent = true, desc = "Delete to blackhole register" })
 
+-- 浮动终端：统一窗口参数（cmd/cwd 相同即为同一个终端实例）
+local function float_terminal_opts(cwd)
+  return {
+    cwd = cwd,
+    win = {
+      style = "float",
+      width = 0.85,
+      height = 0.85,
+      border = "rounded",
+    },
+  }
+end
+
+-- 在终端 buffer 里 LazyVim.root() 检测不到项目根（退化成 cwd），会导致每次都新建终端实例，
+-- 这里记住最近一次在普通 buffer 中检测到的根目录，保证 <leader>ft 与 <C-/> 操作同一个终端
+local cached_root = nil
+local function terminal_root()
+  if vim.bo.filetype ~= "snacks_terminal" then
+    cached_root = LazyVim.root()
+  end
+  return cached_root or LazyVim.root()
+end
+
+-- 浮动终端：项目根目录（覆盖 LazyVim 默认的底部终端 <leader>ft）
+map("n", "<leader>ft", function()
+  Snacks.terminal(vim.o.shell, float_terminal_opts(terminal_root()))
+end, { desc = "Floating Terminal (Root)" })
+
+-- 浮动终端：当前工作目录（覆盖 LazyVim 默认的底部终端 <leader>fT）
+map("n", "<leader>fT", function()
+  Snacks.terminal(vim.o.shell, float_terminal_opts(vim.fn.getcwd()))
+end, { desc = "Floating Terminal (CWD)" })
+
+-- <C-/>：显示/隐藏浮动终端（项目根目录，与 <leader>ft 同一实例）
+-- 焦点在终端内则隐藏，否则显示并聚焦；隐藏后 shell 进程仍存活
+map({ "n", "t" }, "<c-/>", function()
+  Snacks.terminal.focus(vim.o.shell, float_terminal_opts(terminal_root()))
+end, { desc = "Toggle Floating Terminal (Root)" })
+
+-- <C-_>：<C-/> 的同义键（终端内由 snacks 自行绑定为 hide）
+map({ "n", "t" }, "<c-_>", function()
+  Snacks.terminal.focus(vim.o.shell, float_terminal_opts(terminal_root()))
+end, { desc = "which_key_ignore" })
+
 -- 可视模式复制文件范围引用 (@path:start-end)
 -- 用于粘贴到 Claude Code 等 AI 工具中引用代码块
 map("v", "<leader>mc", function()
